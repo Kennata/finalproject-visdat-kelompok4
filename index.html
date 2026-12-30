@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard ASEAN 2000–2024 | Tumbuh, Sehat, Berpolusi?</title>
+  <meta name="claude:search" content="Dashboard interaktif data World Bank untuk 10 negara ASEAN 2000 sampai 2024. Pengguna memilih negara sorotan dan tahun untuk melihat PDB per kapita, harapan hidup, populasi, dan emisi CO2. Berisi line chart, bubble chart, bar chart, kartu KPI, dan tabel data.">
+  <meta name="description" content="Dashboard interaktif PDB per kapita, harapan hidup, populasi, dan emisi CO2 10 negara ASEAN 2000–2024. Data: World Bank WDI.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero fade-in">
+    <p class="eyebrow">Dashboard Visualisasi Data · 10 negara ASEAN · 2000–2024</p>
+    <h1>Tumbuh kaya, hidup lebih lama, tapi lebih berpolusi?</h1>
+    <p class="lead">Perjalanan ekonomi, kesehatan, dan emisi CO<sub>2</sub> negara-negara ASEAN selama 25 tahun, dari data World Bank.</p>
+  </header>
+
+  <!-- Satu baris filter untuk semua chart -->
+  <section class="filters fade-in" aria-label="Filter dashboard">
+    <div class="filter">
+      <label for="countrySelect">Negara sorotan</label>
+      <select id="countrySelect"></select>
+    </div>
+    <div class="filter filter-year">
+      <label for="yearRange">Tahun: <strong id="yearLabel">2024</strong></label>
+      <div class="year-row">
+        <button id="playBtn" type="button" aria-label="Putar animasi tahun 2000 sampai 2024">▶ Putar</button>
+        <input id="yearRange" type="range" min="2000" max="2024" step="1" value="2024">
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- Kartu KPI (count-up) -->
+    <section class="kpis" aria-label="Angka utama">
+      <article class="kpi fade-in">
+        <h2 class="kpi-title">Total populasi ASEAN</h2>
+        <p class="kpi-value" id="kpiPop">0</p>
+        <p class="kpi-note" id="kpiPopNote"></p>
+      </article>
+      <article class="kpi fade-in">
+        <h2 class="kpi-title">PDB per kapita <span class="kpi-country"></span></h2>
+        <p class="kpi-value" id="kpiGdp">0</p>
+        <p class="kpi-note" id="kpiGdpNote"></p>
+      </article>
+      <article class="kpi fade-in">
+        <h2 class="kpi-title">Harapan hidup <span class="kpi-country"></span></h2>
+        <p class="kpi-value" id="kpiLife">0</p>
+        <p class="kpi-note" id="kpiLifeNote"></p>
+      </article>
+      <article class="kpi fade-in">
+        <h2 class="kpi-title">Emisi CO<sub>2</sub> per kapita <span class="kpi-country"></span></h2>
+        <p class="kpi-value" id="kpiCo2">0</p>
+        <p class="kpi-note" id="kpiCo2Note"></p>
+      </article>
+    </section>
+
+    <section class="grid">
+      <article class="card card-wide fade-in">
+        <h2>1. Seberapa jauh kesenjangan ekonomi ASEAN?</h2>
+        <p class="sub">PDB per kapita (US$ berlaku), skala logaritmik. Garis biru = negara sorotan, abu-abu = 9 negara lainnya.</p>
+        <div class="chart-box chart-tall"><canvas id="gdpChart" aria-label="Line chart PDB per kapita 10 negara ASEAN 2000 sampai 2024" role="img"></canvas></div>
+        <p class="insight">Singapura (US$94.897) sekitar 70 kali Myanmar (US$1.359) pada 2024. Vietnam tumbuh paling cepat: hampir 12 kali lipat sejak 2000.</p>
+      </article>
+
+      <article class="card fade-in">
+        <h2>2. Negara lebih kaya, hidup lebih lama?</h2>
+        <p class="sub">PDB per kapita (log) vs harapan hidup pada <span class="yearText">2024</span>. Ukuran gelembung = populasi.</p>
+        <div class="chart-box"><canvas id="bubbleChart" aria-label="Bubble chart PDB per kapita terhadap harapan hidup" role="img"></canvas></div>
+        <p class="insight">Hubungannya kuat (r ≈ 0,92 dengan log PDB, 2024), tapi Vietnam hidup lebih lama dari Filipina walau PDB-nya mirip.</p>
+      </article>
+
+      <article class="card fade-in">
+        <h2>3. Harapan hidup: negara sorotan vs rata-rata ASEAN</h2>
+        <p class="sub">Angka harapan hidup saat lahir (tahun). Rata-rata ASEAN ditimbang populasi. Klik legenda untuk menyembunyikan/menampilkan garis.</p>
+        <div class="chart-box"><canvas id="lifeChart" aria-label="Line chart harapan hidup negara sorotan dibanding rata-rata ASEAN" role="img"></canvas></div>
+        <p class="insight">Hampir semua negara turun pada 2021 (pandemi COVID-19). Myanmar anjlok pada 2008 (Topan Nargis).</p>
+      </article>
+
+      <article class="card card-wide fade-in">
+        <h2>4. Apakah pertumbuhan selalu diikuti lonjakan emisi?</h2>
+        <p class="sub">Emisi CO<sub>2</sub> per kapita (ton CO<sub>2</sub>e/orang, tanpa LULUCF): tahun 2000 vs <span class="yearText">2024</span>, diurutkan dari terbesar.</p>
+        <div class="chart-box chart-tall"><canvas id="co2Chart" aria-label="Bar chart horizontal emisi CO2 per kapita tahun 2000 dibanding tahun terpilih" role="img"></canvas></div>
+        <p class="insight">Emisi per kapita Laos naik sekitar 20 kali lipat (lonjakan 2015–2017) dan Vietnam sekitar 6 kali. Singapura justru turun walau PDB-nya naik 4 kali lipat.</p>
+      </article>
+    </section>
+
+    <details class="card table-card fade-in">
+      <summary>Lihat tabel data tahun <span class="yearText">2024</span></summary>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Negara</th><th scope="col">PDB per kapita (US$)</th><th scope="col">Populasi</th><th scope="col">Harapan hidup (tahun)</th><th scope="col">CO<sub>2</sub> per kapita (t)</th></tr>
+          </thead>
+          <tbody id="dataTable"></tbody>
+        </table>
+      </div>
+    </details>
+  </main>
+
+  <footer class="source fade-in">
+    <h2>Sumber data</h2>
+    <p>
+      <a href="https://databank.worldbank.org/source/world-development-indicators" target="_blank" rel="noopener">World Bank, World Development Indicators (WDI)</a>,
+      diambil lewat <a href="https://api.worldbank.org/v2/country/IDN;MYS;SGP;THA;PHL;VNM;MMR;KHM;LAO;BRN/indicator/NY.GDP.PCAP.CD?format=json&amp;date=2000:2024&amp;per_page=1000" target="_blank" rel="noopener">World Bank API v2</a>
+      pada 16 Desember 2026 (pembaruan sumber: 11 November 2026). Lisensi CC BY 4.0.
+    </p>
+    <ul>
+      <li><a href="https://data.worldbank.org/indicator/NY.GDP.PCAP.CD" target="_blank" rel="noopener">NY.GDP.PCAP.CD</a>: PDB per kapita (US$ berlaku)</li>
+      <li><a href="https://data.worldbank.org/indicator/SP.POP.TOTL" target="_blank" rel="noopener">SP.POP.TOTL</a>: Populasi total</li>
+      <li><a href="https://data.worldbank.org/indicator/SP.DYN.LE00.IN" target="_blank" rel="noopener">SP.DYN.LE00.IN</a>: Angka harapan hidup saat lahir</li>
+      <li><a href="https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5" target="_blank" rel="noopener">EN.GHG.CO2.PC.CE.AR5</a>: Emisi CO<sub>2</sub> per kapita, tanpa LULUCF</li>
+    </ul>
+    <p class="meta">250 baris data (10 negara × 25 tahun). Dibuat dengan HTML, CSS, JavaScript, dan Chart.js. Proyek akhir CAK4XBB3 Visualisasi Data, Telkom University.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

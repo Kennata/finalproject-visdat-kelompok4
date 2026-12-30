@@ -1,0 +1,228 @@
+/* ===== Warna & token (mode terang) ===== */
+:root {
+  color-scheme: light;
+  --page: #f6f7f9;
+  --surface: #ffffff;
+  --text-primary: #191919;
+  --text-secondary: #5f6368;
+  --border: rgba(11, 11, 11, 0.10);
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --accent: #257de0;        /* negara sorotan (slot 1) */
+  --accent-soft: rgba(37, 125, 224, 0.12);
+  --series-2: #f47230;      /* rata-rata ASEAN (slot 2) */
+  --muted-mark: #c4c7cc;    /* 9 negara lain / tahun 2000 */
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+/* ===== Mode gelap (mengikuti pengaturan perangkat) ===== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0b0b0b;
+    --surface: #191919;
+    --text-primary: #efefef;
+    --text-secondary: #a0a0a0;
+    --border: rgba(255, 255, 255, 0.10);
+    --grid: #303030;
+    --axis: #474747;
+    --accent: #338ced;
+    --accent-soft: rgba(51, 140, 237, 0.18);
+    --series-2: #e76624;
+    --muted-mark: #4d4f53;
+    --shadow: none;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+a { color: var(--accent); }
+
+.hero, .filters, main, .source {
+  width: min(1200px, 100% - 32px);
+  margin-inline: auto;
+}
+
+/* ===== Header ===== */
+.hero { padding: 40px 0 16px; }
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+}
+.hero h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  line-height: 1.15;
+}
+.lead {
+  margin: 10px 0 0;
+  max-width: 62ch;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+}
+
+/* ===== Filter ===== */
+.filters {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  align-items: flex-end;
+  margin-top: 16px;
+  margin-bottom: 20px;
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.filter { display: flex; flex-direction: column; gap: 6px; }
+.filter label { font-size: 0.85rem; color: var(--text-secondary); }
+.filter label strong { color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.filter-year { flex: 1 1 320px; }
+.year-row { display: flex; gap: 12px; align-items: center; }
+
+select, button {
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  background: var(--surface);
+  border: 1px solid var(--axis);
+  border-radius: 8px;
+  padding: 7px 12px;
+  min-height: 40px;
+}
+button { cursor: pointer; white-space: nowrap; }
+button:hover, select:hover { border-color: var(--accent); }
+button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+input[type="range"] { flex: 1; accent-color: var(--accent); min-height: 40px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ===== KPI ===== */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px 18px;
+}
+.kpi-title {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+.kpi-country { color: var(--text-primary); font-weight: 600; }
+.kpi-value {
+  margin: 6px 0 2px;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 650;
+  line-height: 1.1;
+}
+.kpi-note { margin: 0; font-size: 0.8rem; color: var(--text-secondary); }
+
+/* ===== Kartu chart ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px 20px;
+  min-width: 0;
+}
+.card-wide { grid-column: 1 / -1; }
+.card h2 { margin: 0; font-size: 1.1rem; }
+.sub { margin: 4px 0 12px; font-size: 0.88rem; color: var(--text-secondary); }
+.chart-box { position: relative; height: 340px; }
+.chart-tall { height: 400px; }
+.insight {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.9rem;
+}
+
+/* ===== Tabel ===== */
+.table-card { margin-top: 16px; }
+.table-card summary { cursor: pointer; font-weight: 600; }
+.table-wrap { overflow-x: auto; margin-top: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--text-secondary); font-weight: 500; }
+td { font-variant-numeric: tabular-nums; }
+tr.is-focus td { font-weight: 650; background: var(--accent-soft); }
+
+/* ===== Footer sumber ===== */
+.source {
+  margin-top: 24px;
+  margin-bottom: 40px;
+  padding: 18px 20px;
+  border-top: 1px solid var(--border);
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+.source h2 { margin: 0 0 6px; font-size: 1rem; color: var(--text-primary); }
+.source ul { margin: 8px 0; padding-left: 20px; }
+.meta { margin-bottom: 0; }
+
+/* ===== Animasi CSS fade-in ===== */
+.fade-in {
+  opacity: 0;
+  animation: fadeUp 0.6s ease-out forwards;
+}
+.kpi:nth-child(2) { animation-delay: 0.08s; }
+.kpi:nth-child(3) { animation-delay: 0.16s; }
+.kpi:nth-child(4) { animation-delay: 0.24s; }
+.grid .card:nth-child(2) { animation-delay: 0.1s; }
+.grid .card:nth-child(3) { animation-delay: 0.2s; }
+.grid .card:nth-child(4) { animation-delay: 0.3s; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fade-in { animation: none; opacity: 1; }
+}
+
+/* ===== Responsif (tablet & HP) ===== */
+@media (max-width: 900px) {
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+  .grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .hero { padding-top: 24px; }
+  .filters { position: static; padding: 12px 14px; }
+  .filter, .filter-year { flex: 1 1 100%; }
+  .kpis { gap: 10px; }
+  .kpi { padding: 12px 14px; }
+  .card { padding: 14px; }
+  .chart-box { height: 300px; }
+  .chart-tall { height: 360px; }
+}
